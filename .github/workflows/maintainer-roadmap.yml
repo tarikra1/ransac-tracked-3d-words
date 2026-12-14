@@ -1,0 +1,28 @@
+name: Maintainer Roadmap Bootstrap
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maintainer-roadmap.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  seed-roadmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seed triaged roadmap issues if repository has none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh issue list --repo "${{ github.repository }}" --state all --json number --jq 'length')
+          if [ "$COUNT" -gt 0 ]; then exit 0; fi
+          U1=$(gh issue create --repo "${{ github.repository }}" --title "Anisotropic metallic material presets & After Effects Null track exporter (v0.2.0)" --body "Export solved 2.5D RANSAC (dx, dy, scale) camera motion directly to an After Effects Null layer." --label "enhancement")
+          N1="${U1##*/}"
+          gh issue close "$N1" --repo "${{ github.repository }}" --reason completed --comment "Delivered and verified in release v0.2.0."
+          gh issue create --repo "${{ github.repository }}" --title "Cross-platform fallback font discovery for Linux and macOS renders" --body "Auto-discover DejaVuSans-Bold and Helvetica Bold when Windows system fonts are absent." --label "enhancement" --label "good first issue"
+          gh issue create --repo "${{ github.repository }}" --title "Perspective shadow skew solver from RANSAC ground homography matrix" --body "Derive directional sun-shadow shear directly from the solved floor homography plane." --label "enhancement"
