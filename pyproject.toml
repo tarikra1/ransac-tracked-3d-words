@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ransac-tracked-3d-words"
-version = "0.1.0"
+version = "0.2.0"
 description = 'Optical-flow Lucas-Kanade & RANSAC planar homography camera analyzer and brushed-silver 3D extruded typography compositor for moving footage in pure Python.'
 readme = "README.md"
 license = {text = "MIT"}
